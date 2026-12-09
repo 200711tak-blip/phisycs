@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Физика по карточкам</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+    <!-- Главное меню -->
+    <section id="screen-menu" class="screen active">
+        <div class="menu-box">
+            <h1>Физика по карточкам</h1>
+
+            <h3>ТЕМЫ</h3>
+            <div id="section-chips" class="chips"></div>
+            <p id="section-info" class="hint-text"></p>
+
+            <h3>СЛОЖНОСТЬ</h3>
+            <div id="level-chips" class="chips"></div>
+            <p id="level-info" class="hint-text"></p>
+
+            <h3>РЕЖИМ</h3>
+            <div id="mode-chips" class="chips"></div>
+            <p id="mode-info" class="hint-text"></p>
+
+            <div class="menu-buttons">
+                <button id="btn-start" class="btn btn-main">Начать</button>
+                <button id="btn-help" class="btn">Инструкция</button>
+                <button id="btn-about" class="btn">Об авторе</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Игра -->
+    <section id="screen-game" class="screen">
+        <div class="topbar">
+            <div class="stat"><span>Задание</span><b id="g-task">1 / 10</b></div>
+            <div class="stat"><span id="g-time-label">Режим</span><b id="g-time">Обучение</b></div>
+            <div class="stat"><span id="g-score-label">Верно</span><b id="g-score">0</b></div>
+            <div class="stat"><span>Ошибки</span><b id="g-errors">0</b></div>
+        </div>
+        <div class="progress"><div id="g-bar" class="progress-fill"></div></div>
+
+        <div class="question-box">
+            <span>Подбери формулу и единицу измерения</span>
+            <h2 id="g-question"></h2>
+        </div>
+
+        <div id="board" class="board"></div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div class="actions">
+            <button id="btn-quit" class="btn btn-ghost">В меню</button>
+        </div>
+
+        <div id="explain" class="explain hidden"></div>
+    </section>
+
+    <!-- Результаты -->
+    <section id="screen-results" class="screen">
+        <div id="results-box" class="results-box"></div>
+    </section>
+
+</main>
+
+<div id="modal" class="modal hidden">
+    <div class="modal-box">
+        <h2>Инструкция</h2>
+        <ol>
+            <li>Сначала выбери одну или несколько тем, сложность и режим.</li>
+            <li>В каждом задании дано одно название физической величины или закона. Подбери к нему формулу и единицу измерения.</li>
+            <li>Для закона без собственной единицы будет карточка «единица не требуется». Нажми на выбранную карточку ещё раз, чтобы снять выбор.</li>
+            <li>После выбора формулы и единицы ответ проверяется автоматически.</li>
+            <li>При ошибке неверные карточки станут красными, а правильные - зелёными. Затем можно спокойно прочитать пояснение и самостоятельно перейти дальше.</li>
+            <li>В режиме «Обучение» нет таймера и очков. В режиме «На результат» учитываются время и очки с бонусом за быстрый ответ.</li>
+            <li>В конце ты увидишь результаты, самый сильный и самый слабый раздел и список формул для повторения.</li>
+        </ol>
+        <button id="btn-close" class="btn btn-main">Понятно</button>
+    </div>
+</div>
+
+<div id="modal-about" class="modal hidden">
+    <div class="modal-box">
+        <h2>Об авторе</h2>
+        <p class="about-text">Сделано для проекта по информатике учеником
+            9А класса Тараховым Артемом, школа №3, город Камень-на-Оби.</p>
+        <ul class="about-list">
+            <li><b>Проект</b><span>Физика по карточкам - тренажёр формул</span></li>
+            <li><b>Автор</b><span>Тарахов Артем</span></li>
+            <li><b>Класс</b><span>9А класс</span></li>
+            <li><b>Школа</b><span>Школа №3, город Камень-на-Оби</span></li>
+            <li><b>Предмет</b><span>Информатика</span></li>
+        </ul>
+        <button id="btn-about-close" class="btn btn-main">Закрыть</button>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script src="results.js"></script>
+</body>
+</html>
